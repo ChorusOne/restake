@@ -79,10 +79,13 @@ export function parseGrants(grants, grantee, granter) {
         // null expiration is flakey currently
         // sometimes it means it's expired, sometimes no expiration set (infinite grant)
         // we have to treat as invalid until this is resolved
-        return false;
+        // return false;
+        timeStamp("claimGrant does NOT expire!")
+        return true;
       } else if (Date.parse(el.expiration) > new Date()) {
         return true;
       } else {
+        timeStamp("claimGrant expired!")
         return false;
       }
     } else {
