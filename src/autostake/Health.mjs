@@ -114,7 +114,7 @@ class Health {
           url: this.uuid,
           data: dat2
         }).catch(error => {
-          timeStamp('Health extra ping failed', error.message)
+          this.logger.error('Health extra ping failed', { error })
         })
       }
     }
